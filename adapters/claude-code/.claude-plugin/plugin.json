@@ -1,0 +1,13 @@
+{
+  "name": "senior-motion-artist-agent-kit",
+  "displayName": "Senior Motion Artist Agent Kit",
+  "version": "1.0.0",
+  "description": "Cross-platform skills for animation direction, rigged motion authoring, prop contact mechanics, independent critique, and three-axis QA.",
+  "author": {
+    "name": "mohammad mohammadi",
+    "url": "https://github.com/sorenammd"
+  },
+  "license": "MIT",
+  "keywords": ["animation", "motion-design", "blender", "rigging", "qa", "agent-skills"],
+  "skills": "./skills"
+}

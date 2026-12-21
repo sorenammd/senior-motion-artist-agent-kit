@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Animation Quality Scorecard V2",
+  "type": "object",
+  "required": [
+    "shot_id",
+    "style_id",
+    "reviewer_role",
+    "independent_review",
+    "dimensions",
+    "weighted_total_0_to_100",
+    "overall_status",
+    "evidence_summary"
+  ],
+  "properties": {
+    "shot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "style_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_role": {
+      "type": "string"
+    },
+    "independent_review": {
+      "type": "boolean"
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "story_clarity",
+        "acting_and_intent",
+        "body_mechanics_and_weight",
+        "interaction_and_contact",
+        "style_identity",
+        "timing_spacing_and_continuity",
+        "composition_and_visual_hierarchy",
+        "technical_integrity"
+      ],
+      "properties": {
+        "story_clarity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "acting_and_intent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "body_mechanics_and_weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "interaction_and_contact": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "style_identity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "timing_spacing_and_continuity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "composition_and_visual_hierarchy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "technical_integrity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        }
+      },
+      "additionalProperties": false
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "weighted_total_0_to_100": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "overall_status": {
+      "enum": [
+        "PASS",
+        "PASS_WITH_WARNINGS",
+        "FAIL",
+        "NOT_RUN"
+      ]
+    },
+    "critical_or_major_findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_summary": {
+      "type": "string"
+    },
+    "reviewed_frame_ranges": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "story_readback": {
+      "type": "string"
+    },
+    "style_signature_dimensions_observed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

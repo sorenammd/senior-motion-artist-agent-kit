@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Motion QA Report V2",
+  "type": "object",
+  "required": [
+    "shot_id",
+    "style_id",
+    "overall_status",
+    "qa_axes",
+    "checks",
+    "reviewed_frame_ranges",
+    "full_playback_reviewed",
+    "independent_critic_completed"
+  ],
+  "properties": {
+    "shot_id": {
+      "type": "string"
+    },
+    "style_id": {
+      "type": "string"
+    },
+    "overall_status": {
+      "enum": [
+        "PASS",
+        "PASS_WITH_WARNINGS",
+        "FAIL",
+        "NOT_RUN"
+      ]
+    },
+    "qa_axes": {
+      "type": "object",
+      "required": [
+        "technical_integrity",
+        "animation_mechanics",
+        "semantic_artistic_quality"
+      ],
+      "properties": {
+        "technical_integrity": {
+          "enum": [
+            "pass",
+            "pass_with_warnings",
+            "fail",
+            "not_run"
+          ]
+        },
+        "animation_mechanics": {
+          "enum": [
+            "pass",
+            "pass_with_warnings",
+            "fail",
+            "not_run"
+          ]
+        },
+        "semantic_artistic_quality": {
+          "enum": [
+            "pass",
+            "pass_with_warnings",
+            "fail",
+            "not_run"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "check_id",
+          "axis",
+          "status",
+          "severity",
+          "evidence"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string"
+          },
+          "axis": {
+            "enum": [
+              "technical_integrity",
+              "animation_mechanics",
+              "semantic_artistic_quality"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "warning",
+              "fail",
+              "not_applicable",
+              "not_run"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "minor",
+              "major",
+              "critical"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "metric_value": {},
+          "threshold": {},
+          "measurement_space": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "normalized_by_character_height": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "affected_frames": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "repair_action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "reviewed_frame_ranges": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "full_playback_reviewed": {
+      "type": "boolean"
+    },
+    "independent_critic_completed": {
+      "type": "boolean"
+    },
+    "editable_project_reopened": {
+      "type": "boolean"
+    },
+    "final_media_probe": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "critic_summary": {
+      "type": "string"
+    },
+    "unresolved_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "weighted_score_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

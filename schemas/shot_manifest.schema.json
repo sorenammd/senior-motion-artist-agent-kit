@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Five-Second Shot Manifest",
+  "type": "object",
+  "required": ["shot_id", "style_id", "duration_seconds", "fps", "frame_count", "resolution", "final_video", "editable_project"],
+  "properties": {
+    "shot_id": {"type": "string"},
+    "style_id": {"type": "string"},
+    "duration_seconds": {"const": 5.0},
+    "fps": {"type": "integer", "minimum": 1},
+    "frame_start": {"type": "integer"},
+    "frame_end_inclusive": {"type": "integer"},
+    "frame_count": {"type": "integer", "minimum": 1},
+    "resolution": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2},
+    "aspect_ratio": {"type": "string"},
+    "final_video": {"type": "string"},
+    "editable_project": {"type": "string"},
+    "motion_ir": {"type": "string"},
+    "qa_report": {"type": "string"},
+    "reference_assets": {"type": "array", "items": {"type": "string"}},
+    "render_backend": {"type": "string"},
+    "codec": {"type": "string"},
+    "audio_enabled": {"type": "boolean"},
+    "qa_status": {"enum": ["pass", "pass_with_warnings", "fail", "not_run"]},
+    "verified_duration_seconds": {"type": ["number", "null"]},
+    "verified_frame_count": {"type": ["integer", "null"]},
+    "sha256": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

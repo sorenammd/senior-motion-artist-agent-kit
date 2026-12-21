@@ -1,0 +1,15 @@
+{
+  "name": "senior-motion-artist-agent-kit",
+  "version": "1.0.0",
+  "description": "Cross-platform skills for animation direction, rigged motion authoring, prop contact mechanics, independent critique, and three-axis QA.",
+  "license": "MIT",
+  "skills": "./skills",
+  "extensions": {
+    "com.openai": {
+      "displayName": "Senior Motion Artist Agent Kit",
+      "category": "Creative & Media",
+      "repository": "https://github.com/sorenammd/senior-motion-artist-agent-kit",
+      "surfaces": ["codex"]
+    }
+  }
+}

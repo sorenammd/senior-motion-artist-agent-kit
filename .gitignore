@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Build & release artifacts
+dist/
+build/
+*.tar.gz
+*.zip
+*.sha256
+
+# Local editor & OS junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets & local credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+token.json
+
+# Production renders & heavy binaries (never commit into the developer kit)
+*.blend
+*.blend1
+*.mp4
+*.mov
+*.exr
+MULTI_STYLE_5S_PRODUCTION*/
+_frames/
+.motion-artist-kit-backups/
+.motion-artist-kit-manifest.json

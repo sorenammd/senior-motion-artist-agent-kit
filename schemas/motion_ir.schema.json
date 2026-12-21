@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/senior-motion-artist/motion-ir.schema.json",
+  "title": "Motion Intermediate Representation",
+  "type": "object",
+  "required": ["schema_version", "shot_id", "style_id", "timing", "actors", "scene", "beats", "quality_contract"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "shot_id": {"type": "string", "minLength": 1},
+    "style_id": {"type": "string", "minLength": 1},
+    "intent": {"type": "string"},
+    "timing": {
+      "type": "object",
+      "required": ["duration_seconds", "fps", "frame_start", "frame_end_inclusive", "expected_frame_count"],
+      "properties": {
+        "duration_seconds": {"const": 5.0},
+        "fps": {"type": "integer", "minimum": 1},
+        "frame_start": {"type": "integer", "minimum": 0},
+        "frame_end_inclusive": {"type": "integer", "minimum": 1},
+        "expected_frame_count": {"type": "integer", "minimum": 1},
+        "timebase": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "actors": {"type": "array", "items": {"$ref": "#/$defs/actor"}, "minItems": 1},
+    "scene": {"$ref": "#/$defs/scene"},
+    "beats": {"type": "array", "items": {"$ref": "#/$defs/beat"}, "minItems": 1},
+    "contacts": {"type": "array", "items": {"$ref": "#/$defs/contact"}},
+    "dynamics": {"type": "array", "items": {"$ref": "#/$defs/dynamicSystem"}},
+    "camera": {"$ref": "#/$defs/camera"},
+    "motion_layers": {"type": "array", "items": {"$ref": "#/$defs/motionLayer"}},
+    "quality_contract": {"type": "array", "items": {"type": "string"}},
+    "review_gates": {"type": "array", "items": {"type": "string"}},
+    "revision_history": {"type": "array", "items": {"type": "object"}}
+  },
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "required": ["actor_id", "rig_manifest_ref"],
+      "properties": {
+        "actor_id": {"type": "string"},
+        "rig_manifest_ref": {"type": "string"},
+        "root_control": {"type": ["string", "null"]},
+        "available_controls": {"type": "array", "items": {"type": "string"}},
+        "style_notes": {"type": "string"}
+      }
+    },
+    "scene": {
+      "type": "object",
+      "required": ["scene_manifest_ref", "world_depth_mode"],
+      "properties": {
+        "scene_manifest_ref": {"type": "string"},
+        "world_depth_mode": {"enum": ["2d_layers", "2_5d", "3d", "hybrid"]},
+        "stage_bounds": {"type": ["object", "null"]},
+        "props": {"type": "array", "items": {"type": "string"}},
+        "environment_layers": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": ["beat_id", "start_frame", "end_frame_inclusive", "dramatic_intent", "pose_targets"],
+      "properties": {
+        "beat_id": {"type": "string"},
+        "start_frame": {"type": "integer", "minimum": 0},
+        "end_frame_inclusive": {"type": "integer", "minimum": 1},
+        "dramatic_intent": {"type": "string"},
+        "acting_notes": {"type": "string"},
+        "pose_targets": {"type": "array", "items": {"$ref": "#/$defs/poseTarget"}},
+        "motion_method": {"enum": ["keyframed", "procedural", "simulated", "hybrid"]},
+        "timing_notes": {"type": "string"},
+        "review_required": {"type": "boolean"}
+      }
+    },
+    "poseTarget": {
+      "type": "object",
+      "required": ["frame", "description"],
+      "properties": {
+        "frame": {"type": "integer", "minimum": 0},
+        "description": {"type": "string"},
+        "silhouette_goal": {"type": "string"},
+        "line_of_action": {"type": ["string", "null"]},
+        "gaze_target": {"type": ["string", "null"]},
+        "support_state": {"type": ["string", "null"]},
+        "bone_targets": {"type": "object"}
+      }
+    },
+    "contact": {
+      "type": "object",
+      "required": ["contact_id", "source_anchor", "target_anchor", "start_frame", "end_frame_inclusive", "mode"],
+      "properties": {
+        "contact_id": {"type": "string"},
+        "source_anchor": {"type": "string"},
+        "target_anchor": {"type": "string"},
+        "start_frame": {"type": "integer"},
+        "end_frame_inclusive": {"type": "integer"},
+        "mode": {"enum": ["hard_attach", "soft_contact", "ground_lock", "collision_only", "visual_near_contact"]},
+        "tolerance_pixels": {"type": ["number", "null"], "minimum": 0},
+        "release_behavior": {"type": ["string", "null"]}
+      }
+    },
+    "dynamicSystem": {
+      "type": "object",
+      "required": ["system_id", "target", "method", "influence"],
+      "properties": {
+        "system_id": {"type": "string"},
+        "target": {"type": "string"},
+        "method": {"enum": ["spring", "pendulum", "cloth", "soft_body", "rigid_body", "particle", "keyframed_secondary"]},
+        "influence": {"type": "number", "minimum": 0, "maximum": 1},
+        "stiffness": {"type": ["number", "null"]},
+        "damping": {"type": ["number", "null"]},
+        "mass": {"type": ["number", "null"]},
+        "collision_proxy_refs": {"type": "array", "items": {"type": "string"}},
+        "must_bake": {"type": "boolean"}
+      }
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "camera_ref": {"type": ["string", "null"]},
+        "projection": {"enum": ["orthographic", "perspective"]},
+        "framing": {"type": "string"},
+        "movement": {"type": "string"},
+        "safe_area": {"type": ["object", "null"]}
+      }
+    },
+    "motionLayer": {
+      "type": "object",
+      "required": ["layer_id", "target", "role"],
+      "properties": {
+        "layer_id": {"type": "string"},
+        "target": {"type": "string"},
+        "role": {"enum": ["root", "body", "head", "arms", "legs", "hands", "face", "props", "secondary", "environment", "camera", "effects"]},
+        "source_action_ref": {"type": ["string", "null"]},
+        "blend_mode": {"enum": ["override", "additive", "constraint", "simulation"]},
+        "influence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,68 @@
+{
+  "manifest_version": "1.0.0",
+  "scene_id": "mug_interaction_stage_v2",
+  "world_depth_mode": "2_5d",
+  "camera": {
+    "name": "camera_main",
+    "projection": "orthographic",
+    "frame_resolution": [
+      1920,
+      1080
+    ],
+    "fps": 24
+  },
+  "environment_layers": [
+    {
+      "id": "far_background",
+      "depth_order": 0,
+      "animated": true
+    },
+    {
+      "id": "background",
+      "depth_order": 1,
+      "animated": false
+    },
+    {
+      "id": "midground",
+      "depth_order": 2,
+      "animated": true
+    },
+    {
+      "id": "action_plane",
+      "depth_order": 3,
+      "animated": true
+    },
+    {
+      "id": "foreground",
+      "depth_order": 4,
+      "animated": false
+    },
+    {
+      "id": "fx",
+      "depth_order": 5,
+      "animated": true
+    }
+  ],
+  "props": [
+    {
+      "id": "low_table",
+      "anchors": [
+        "top_surface",
+        "front_edge"
+      ],
+      "collision_proxy": "table_proxy"
+    },
+    {
+      "id": "ceramic_mug",
+      "anchors": [
+        "center_of_mass",
+        "handle.grip_anchor",
+        "body.stabilization_anchor",
+        "base_contact"
+      ],
+      "collision_proxy": "mug_proxy"
+    }
+  ],
+  "ground_plane": "stage_ground",
+  "depth_convention": "Must be read from the actual scene; do not assume this example's order or axis is universal."
+}

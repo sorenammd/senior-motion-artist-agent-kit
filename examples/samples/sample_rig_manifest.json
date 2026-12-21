@@ -1,0 +1,30 @@
+{
+  "manifest_version": "1.0.0",
+  "character_id": "character_main",
+  "source_project": "path/to/editable_project.blend",
+  "engine": {"name": "Blender", "version": "5.x exact patch must be recorded"},
+  "coordinate_system": {"character_plane": "project-specific", "world_up": "project-specific", "depth_axis": "project-specific"},
+  "controls": {
+    "root": ["CTRL_Root"],
+    "head_and_neck": ["CTRL_Head", "CTRL_Neck"],
+    "arms": ["CTRL_Hand.L", "CTRL_Hand.R", "CTRL_ElbowPole.L", "CTRL_ElbowPole.R"],
+    "legs": ["CTRL_Foot.L", "CTRL_Foot.R", "CTRL_KneePole.L", "CTRL_KneePole.R"],
+    "face": ["CTRL_EyeTarget", "CTRL_Brow.L", "CTRL_Brow.R", "CTRL_Mouth"]
+  },
+  "capabilities": {
+    "ik_arms": true,
+    "ik_legs": true,
+    "fk_available": true,
+    "foot_lock": true,
+    "reverse_foot": false,
+    "hand_pose_library": true,
+    "grip_anchors": [],
+    "facial_controls": true,
+    "drawing_substitutions": true,
+    "dynamic_draw_order": true,
+    "secondary_motion_targets": ["hair_tips", "coat_tail"]
+  },
+  "known_limits": [],
+  "verified_tests": [],
+  "unverified_assumptions": ["All names and booleans in this example are placeholders; replace them with inspected values."]
+}

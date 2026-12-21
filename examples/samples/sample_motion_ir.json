@@ -1,0 +1,404 @@
+{
+  "schema_version": "2.0.0",
+  "shot_id": "ceramic_mug_recovery_5s_v2",
+  "style_id": "2d_cutout_puppet",
+  "intent": "An original curious character approaches a small table, notices an empty ceramic mug, grips and lifts it, reacts as it begins to slip, catches it with the second hand, and settles into a relieved hold.",
+  "timing": {
+    "duration_seconds": 5.0,
+    "fps": 24,
+    "frame_start": 1,
+    "frame_end_inclusive": 120,
+    "expected_frame_count": 120,
+    "timebase": "24/1"
+  },
+  "actors": [
+    {
+      "actor_id": "character_main",
+      "rig_manifest_ref": "../rig_manifest.json",
+      "root_control": "CTRL_Root",
+      "available_controls": [
+        "CTRL_Root",
+        "CTRL_Head",
+        "CTRL_Hand.L",
+        "CTRL_Hand.R",
+        "CTRL_Foot.L",
+        "CTRL_Foot.R",
+        "CTRL_EyeTarget"
+      ],
+      "style_notes": "Use the actual rig manifest as authority. These control names are illustrative only; confirm both hand controls and grip anchors before use."
+    }
+  ],
+  "scene": {
+    "scene_manifest_ref": "../scene_manifest.json",
+    "world_depth_mode": "2_5d",
+    "stage_bounds": {
+      "unit": "scene units",
+      "description": "Use stage manifest bounds; values are not globally fixed."
+    },
+    "props": [
+      "ceramic_mug",
+      "low_table"
+    ],
+    "environment_layers": [
+      "far_background",
+      "background",
+      "midground",
+      "action_plane",
+      "foreground"
+    ]
+  },
+  "beats": [
+    {
+      "beat_id": "establish",
+      "start_frame": 1,
+      "end_frame_inclusive": 12,
+      "dramatic_intent": "Establish the curious character, the small table, and an empty ceramic mug as the clear object of interest.",
+      "acting_notes": "Quiet baseline with minimal idle; keep mug and both hands visible in the composition.",
+      "pose_targets": [
+        {
+          "frame": 1,
+          "description": "Readable neutral pose with clear silhouette and mug in view.",
+          "silhouette_goal": "Open negative space around the arms; mug is separate from the table edge.",
+          "line_of_action": "Relaxed upright curve.",
+          "gaze_target": "neutral_forward",
+          "support_state": "both feet planted",
+          "bone_targets": {}
+        }
+      ],
+      "motion_method": "hybrid",
+      "timing_notes": "Do not rush the establishing read.",
+      "review_required": true
+    },
+    {
+      "beat_id": "approach",
+      "start_frame": 13,
+      "end_frame_inclusive": 30,
+      "dramatic_intent": "The character approaches the table and settles into a stable stance.",
+      "acting_notes": "One or two compact steps with visible weight transfer and a controlled stop.",
+      "pose_targets": [
+        {
+          "frame": 13,
+          "description": "First step with leading foot moving toward table.",
+          "silhouette_goal": "Clear leading leg and readable foot contact.",
+          "line_of_action": "Forward travel arc.",
+          "gaze_target": "table_and_mug",
+          "support_state": "rear foot supports weight",
+          "bone_targets": {}
+        },
+        {
+          "frame": 30,
+          "description": "Settled stance near table.",
+          "silhouette_goal": "Balanced asymmetrical stance with hands unobstructed.",
+          "line_of_action": "Soft vertical S-curve.",
+          "gaze_target": "mug",
+          "support_state": "both feet stable",
+          "bone_targets": {}
+        }
+      ],
+      "motion_method": "keyframed",
+      "timing_notes": "Avoid foot sliding during planted intervals.",
+      "review_required": true
+    },
+    {
+      "beat_id": "notice_and_decide",
+      "start_frame": 31,
+      "end_frame_inclusive": 42,
+      "dramatic_intent": "The character notices the mug and decides to pick it up.",
+      "acting_notes": "Eye-line leads where available, followed by head and chest; add a brief anticipation before the hand moves.",
+      "pose_targets": [
+        {
+          "frame": 42,
+          "description": "Notice pose with attention fixed on the mug handle.",
+          "silhouette_goal": "Head and gaze target the mug; reaching shoulder is prepared but arm has not fully extended.",
+          "line_of_action": "Curious forward curve.",
+          "gaze_target": "ceramic_mug.handle",
+          "support_state": "both feet planted",
+          "bone_targets": {}
+        }
+      ],
+      "motion_method": "keyframed",
+      "timing_notes": "The notice and decision must read before reach begins.",
+      "review_required": true
+    },
+    {
+      "beat_id": "reach_and_grip",
+      "start_frame": 43,
+      "end_frame_inclusive": 60,
+      "dramatic_intent": "The character reaches to the handle and establishes a secure primary-hand grip.",
+      "acting_notes": "Shoulder leads, elbow bends, wrist aligns, fingers close; torso counterbalances without losing support.",
+      "pose_targets": [
+        {
+          "frame": 43,
+          "description": "Anticipation before reach.",
+          "silhouette_goal": "Compressed pose with clear intent toward handle.",
+          "line_of_action": "Counter-curve away from target.",
+          "gaze_target": "ceramic_mug.handle",
+          "support_state": "feet planted",
+          "bone_targets": {}
+        },
+        {
+          "frame": 60,
+          "description": "Primary hand closed around handle; contact established.",
+          "silhouette_goal": "Hand visibly meets handle with clean separation from mug body.",
+          "line_of_action": "Reach arc toward mug.",
+          "gaze_target": "primary_hand_and_mug",
+          "support_state": "stable stance with weight shifted toward table",
+          "bone_targets": {}
+        }
+      ],
+      "motion_method": "hybrid",
+      "timing_notes": "Do not let the mug move before grip closure. Constraint transition must not snap.",
+      "review_required": true
+    },
+    {
+      "beat_id": "lift",
+      "start_frame": 61,
+      "end_frame_inclusive": 78,
+      "dramatic_intent": "The character lifts the mug from the table while maintaining the handle grip.",
+      "acting_notes": "Mug follows the hand; wrist, elbow, shoulder, and torso show effort and counterbalance.",
+      "pose_targets": [
+        {
+          "frame": 78,
+          "description": "Mug lifted clearly above table with stable hand-to-mug relationship.",
+          "silhouette_goal": "Mug, gripping hand, and forearm remain visually distinct.",
+          "line_of_action": "Controlled rising arc.",
+          "gaze_target": "ceramic_mug",
+          "support_state": "feet planted; torso counters mug weight",
+          "bone_targets": {}
+        }
+      ],
+      "motion_method": "hybrid",
+      "timing_notes": "Measure relative transform drift through the full lift interval.",
+      "review_required": true
+    },
+    {
+      "beat_id": "slip_and_alarm",
+      "start_frame": 79,
+      "end_frame_inclusive": 96,
+      "dramatic_intent": "The mug begins to tilt and slip; the character registers the loss of control.",
+      "acting_notes": "A clearly readable mug tilt is paired with a quick gaze/head/shoulder reaction and preparation of the free hand.",
+      "pose_targets": [
+        {
+          "frame": 88,
+          "description": "Peak alarm as the mug tilts away from its stable orientation.",
+          "silhouette_goal": "Free hand visibly starts to move toward the mug; mug silhouette remains clear.",
+          "line_of_action": "Brief recoil with supported balance.",
+          "gaze_target": "slipping_mug",
+          "support_state": "stable support; no foot slide",
+          "bone_targets": {}
+        },
+        {
+          "frame": 96,
+          "description": "Mug at controlled near-slip point just before second-hand catch.",
+          "silhouette_goal": "Visible gap closing between free hand and mug; no silhouette tangency.",
+          "line_of_action": "Counter-reach toward mug.",
+          "gaze_target": "mug_and_free_hand",
+          "support_state": "weight remains controlled",
+          "bone_targets": {}
+        }
+      ],
+      "motion_method": "keyframed",
+      "timing_notes": "Slip must be authored, causal, and recoverable; no teleport or arbitrary twitch.",
+      "review_required": true
+    },
+    {
+      "beat_id": "second_hand_catch_and_stabilize",
+      "start_frame": 97,
+      "end_frame_inclusive": 108,
+      "dramatic_intent": "The free hand catches and stabilizes the mug before it falls.",
+      "acting_notes": "Second hand makes visible contact; both arms coordinate; mug wobble damps after contact.",
+      "pose_targets": [
+        {
+          "frame": 108,
+          "description": "Two-hand stabilization with mug secure.",
+          "silhouette_goal": "Both hands visibly contact the mug at distinct points; mug remains inside frame.",
+          "line_of_action": "Compact recovery pose.",
+          "gaze_target": "ceramic_mug",
+          "support_state": "balanced stance",
+          "bone_targets": {}
+        }
+      ],
+      "motion_method": "hybrid",
+      "timing_notes": "Second hand must make actual visual and rig-level contact, not hover nearby.",
+      "review_required": true
+    },
+    {
+      "beat_id": "relief_and_hold",
+      "start_frame": 109,
+      "end_frame_inclusive": 120,
+      "dramatic_intent": "The character settles into a secure hold and shows relief after the near-drop.",
+      "acting_notes": "Choose one readable response such as relief or mild embarrassment; allow one small follow-through then hold.",
+      "pose_targets": [
+        {
+          "frame": 120,
+          "description": "Final secure two-hand hold with a readable relieved expression/pose.",
+          "silhouette_goal": "Stable asymmetrical final pose; mug and both hands stay visible.",
+          "line_of_action": "Quiet recovering curve.",
+          "gaze_target": "ceramic_mug_or_forward",
+          "support_state": "stable",
+          "bone_targets": {}
+        }
+      ],
+      "motion_method": "hybrid",
+      "timing_notes": "Hold long enough to read; do not add a new action.",
+      "review_required": true
+    }
+  ],
+  "contacts": [
+    {
+      "contact_id": "character_ground_support",
+      "source_anchor": "character_main.feet",
+      "target_anchor": "stage.ground_plane",
+      "start_frame": 13,
+      "end_frame_inclusive": 120,
+      "mode": "ground_lock",
+      "tolerance_pixels": 1.5,
+      "release_behavior": "Release only when a foot is intentionally lifted; validate normalized drift against character height."
+    },
+    {
+      "contact_id": "primary_hand_mug_handle_grip",
+      "source_anchor": "character_main.primary_hand.grip_anchor",
+      "target_anchor": "ceramic_mug.handle.grip_anchor",
+      "start_frame": 56,
+      "end_frame_inclusive": 78,
+      "mode": "hard_attach",
+      "tolerance_pixels": 2.0,
+      "release_behavior": "At slip onset transition deterministically to a constrained soft-contact state without a transform pop."
+    },
+    {
+      "contact_id": "primary_hand_controlled_slip",
+      "source_anchor": "character_main.primary_hand.palm_anchor",
+      "target_anchor": "ceramic_mug.handle.contact_surface",
+      "start_frame": 79,
+      "end_frame_inclusive": 108,
+      "mode": "soft_contact",
+      "tolerance_pixels": 4.0,
+      "release_behavior": "Maintain partial control while the second hand approaches; do not allow an unobserved detach."
+    },
+    {
+      "contact_id": "secondary_hand_stabilization",
+      "source_anchor": "character_main.secondary_hand.palm_anchor",
+      "target_anchor": "ceramic_mug.body.stabilization_anchor",
+      "start_frame": 97,
+      "end_frame_inclusive": 120,
+      "mode": "hard_attach",
+      "tolerance_pixels": 3.0,
+      "release_behavior": "Keep both hand relationships stable through final hold."
+    }
+  ],
+  "dynamics": [
+    {
+      "system_id": "hair_clothing_follow_through",
+      "target": "character_main.hair_and_clothes",
+      "method": "spring",
+      "influence": 0.25,
+      "stiffness": 0.7,
+      "damping": 0.82,
+      "mass": 0.2,
+      "collision_proxy_refs": [
+        "character_main.head_proxy"
+      ],
+      "must_bake": true
+    },
+    {
+      "system_id": "mug_recovery_wobble",
+      "target": "ceramic_mug.local_transform",
+      "method": "keyframed_secondary",
+      "influence": 0.35,
+      "stiffness": null,
+      "damping": 0.8,
+      "mass": null,
+      "collision_proxy_refs": [
+        "ceramic_mug.collision_proxy",
+        "character_main.hand_proxies"
+      ],
+      "must_bake": true
+    }
+  ],
+  "camera": {
+    "camera_ref": "camera_main",
+    "projection": "orthographic",
+    "framing": "Medium-wide three-quarter view; keep character, tabletop, mug handle, both hands, and slip/catch trajectory readable throughout.",
+    "movement": "Locked or very subtle motivated push; preserve identical camera intent across style variants.",
+    "safe_area": {
+      "description": "Keep character, mug, and both hands inside frame with enough negative space to read the grip and second-hand catch."
+    }
+  },
+  "motion_layers": [
+    {
+      "layer_id": "root",
+      "target": "character_main.root",
+      "role": "root",
+      "source_action_ref": null,
+      "blend_mode": "override",
+      "influence": 1.0
+    },
+    {
+      "layer_id": "body",
+      "target": "character_main.body",
+      "role": "body",
+      "source_action_ref": null,
+      "blend_mode": "override",
+      "influence": 1.0
+    },
+    {
+      "layer_id": "face",
+      "target": "character_main.face",
+      "role": "face",
+      "source_action_ref": null,
+      "blend_mode": "override",
+      "influence": 1.0
+    },
+    {
+      "layer_id": "secondary",
+      "target": "character_main.hair_and_clothes",
+      "role": "secondary",
+      "source_action_ref": null,
+      "blend_mode": "simulation",
+      "influence": 0.35
+    },
+    {
+      "layer_id": "environment",
+      "target": "stage",
+      "role": "environment",
+      "source_action_ref": null,
+      "blend_mode": "additive",
+      "influence": 0.2
+    },
+    {
+      "layer_id": "camera",
+      "target": "camera_main",
+      "role": "camera",
+      "source_action_ref": null,
+      "blend_mode": "override",
+      "influence": 1.0
+    }
+  ],
+  "quality_contract": [
+    "exactly 5.0 seconds",
+    "120 frames at 24 fps",
+    "mug grip, lift, slip, catch, and final hold readable at target speed",
+    "no mug teleport or transform pop at attachment transitions",
+    "no hand/mug penetration or visible grip drift",
+    "no planted-foot sliding during support intervals",
+    "second hand makes visible stabilizing contact",
+    "style identity differs beyond palette or material changes",
+    "technical, mechanics, and semantic/artistic QA all reported independently",
+    "editable source project reopens successfully"
+  ],
+  "review_gates": [
+    "visual_development",
+    "golden_poses",
+    "blocking_playback",
+    "interaction_and_dynamics",
+    "independent_art_critique",
+    "three_axis_qa",
+    "final_qa"
+  ],
+  "revision_history": [
+    {
+      "version": "2.0.0",
+      "change": "Replace paper-bird near-reach example with mug grip/lift/slip/two-hand recovery interaction."
+    }
+  ]
+}

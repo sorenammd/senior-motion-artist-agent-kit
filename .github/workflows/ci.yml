@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.9", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install pytest
+        run: python -m pip install --upgrade pytest
+      - name: Validate skills, schemas, samples, adapters, and links
+        env:
+          PYTHONPATH: src
+        run: python -m motion_artist_kit validate
+      - name: Run unit and lifecycle tests
+        env:
+          PYTHONPATH: src
+        run: pytest -q
+      - name: Build and verify release packages
+        env:
+          PYTHONPATH: src
+        run: python -m motion_artist_kit package --out dist-ci
+      - name: Quick secret/private-path scan
+        shell: python
+        run: |
+          import pathlib, re, sys
+          pat = re.compile(r"(AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|sk-[0-9A-Za-z]{20,}|/home/[A-Za-z0-9._-]+/|/Users/[A-Za-z0-9._-]+/)")
+          bad = []
+          for p in pathlib.Path(".").rglob("*"):
+              if not p.is_file() or ".git" in p.parts or "dist-ci" in p.parts:
+                  continue
+              if p.suffix.lower() in {".png", ".jpg", ".zip", ".gz"}:
+                  continue
+              txt = p.read_text(encoding="utf-8", errors="ignore")
+              if pat.search(txt):
+                  bad.append(str(p))
+          if bad:
+              print("Secret/private path hits:", bad, file=sys.stderr)
+              sys.exit(1)
+          print("Scan clean.")

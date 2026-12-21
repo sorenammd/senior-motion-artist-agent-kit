@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "senior-motion-artist-agent-kit"
+version = "1.0.0"
+description = "Cross-platform open-source Agent Skills developer kit for animation direction, rigged motion authoring, prop interaction, and three-axis QA."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "mohammad mohammadi" }]
+keywords = ["agent-skills", "animation", "blender", "antigravity", "codex", "claude-code", "motion-qa"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+  "Topic :: Software Development :: Libraries",
+]
+
+[project.scripts]
+motion-artist-kit = "motion_artist_kit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sorenammd/senior-motion-artist-agent-kit"
+Repository = "https://github.com/sorenammd/senior-motion-artist-agent-kit"
+Issues = "https://github.com/sorenammd/senior-motion-artist-agent-kit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
